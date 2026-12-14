@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md. Zisun portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio website for a network engineer and system administrator. It shows an illustrated network diagram with labelled devices, a list of services, a work history timeline, certifications, education and contact links. White page with dark ink, red and blue accents, like a CV or resume site.">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf0);--mute:light-dark(#4a5160,#a3abb8);
+--red:light-dark(#c1121f,#ff5a65);--blue:light-dark(#0b4f8a,#6aaee8);--pale:light-dark(#eef3f8,#171c24);
+--line:light-dark(#d6dce4,#2a313d);--dev:light-dark(#2a2f3a,#d7dce4);--devhi:light-dark(#454c5a,#f2f4f7);--shadow:light-dark(#e3e8ee,#080a0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+a{color:var(--blue)}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-weight:600;margin-right:auto}
+nav a{text-decoration:none;color:var(--ink);font-size:15px;padding:8px 0}
+nav a:hover{color:var(--red)}
+h1,h2,h3{font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,56px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:24px}
+h3{font-size:19px;line-height:1.25}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.role{font-size:clamp(19px,2.2vw,23px);color:var(--blue);margin:14px 0 16px;line-height:1.3}
+.me{display:flex;gap:clamp(16px,2.5vw,24px);align-items:center;margin-bottom:6px}
+.me img{flex:none;width:clamp(88px,11vw,128px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--red)}
+.me .role{margin-bottom:0}
+.lead{margin:18px 0 24px;color:var(--mute);max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;text-decoration:none;font-weight:600;border:2px solid var(--red)}
+.btn.p{background:var(--red);color:#fff}
+.btn.s{color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+.figs strong{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1}
+.figs span{font-size:14px;color:var(--mute)}
+svg.net{width:100%;height:auto;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:20px}
+.pale{background:var(--pale)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:1px solid var(--line)}
+.svc div{padding:22px 22px 22px 0;border-bottom:1px solid var(--line)}
+.svc p{margin:8px 0 0;color:var(--mute)}
+.svc h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:2px}
+.tl{--lab:clamp(0px,30%,320px)}
+.axis{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:6px;margin-left:var(--lab);overflow:hidden}
+.job{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);padding:16px 0;border-bottom:1px solid var(--line)}
+.job .who{padding-right:18px}
+.job .who small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.track{position:relative;height:16px;margin-top:4px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/var(--years,8)))}
+.bar{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--blue)}
+.bar.now{background:var(--red)}
+.job p{grid-column:2;margin:8px 0 0;color:var(--mute);font-size:15.5px}
+@media(max-width:640px){.tl{--lab:0px}.axis{margin-left:0}.job{grid-template-columns:minmax(0,1fr)}.job p{grid-column:1}.job .who{margin-bottom:6px}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,64px)}
+.cert{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.badge{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:13.5px;color:#fff;background:var(--blue)}
+.cert:nth-child(3) .badge{background:var(--red)}
+.edu{padding:14px 0;border-bottom:1px solid var(--line)}
+.edu small{display:block;color:var(--mute);font-size:14.5px}
+.contact{background:#0b4f8a;color:#fff}
+.contact a{color:#fff}
+.contact .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:end}
+.contact h2{margin-bottom:12px}
+.contact p{margin:0;opacity:.9;max-width:32em}
+.clinks{display:grid;gap:10px}
+.clinks a{display:flex;flex-direction:column;padding:14px 18px;border:1px solid rgba(255,255,255,.45);border-radius:6px;text-decoration:none}
+.clinks small{opacity:.8;font-size:14px}
+.clinks span{font-weight:600;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--mute);text-align:center;padding:20px 16px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<b>Md. Zisun</b>
+<a href="#services">Services</a><a href="#experience">Experience</a><a href="#certs">Certifications</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+<div>
+<div class="me">
+<img src="photo.jpg" alt="Md. Zisun" width="120" height="120" onerror="this.remove()">
+<div><h1>Md. Zisun</h1>
+<p class="role">Network engineer and system administrator, Dhaka</p></div>
+</div>
+<p class="lead">I keep company networks, servers and websites running. Since 2019 I have built and maintained IT for garment, retail, logistics and internet service companies in Bangladesh, from MikroTik and FortiGate networks to Linux and Windows servers, cloud and WordPress sites.</p>
+<div class="btns">
+<a class="btn p" href="#contact">Work with me</a>
+<a class="btn s" href="#experience">See experience</a>
+</div>
+<div class="figs">
+<div><strong>Since 2019</strong><span>in IT and networking</span></div>
+<div><strong>3</strong><span>MikroTik certifications</span></div>
+<div><strong>MSc</strong><span>CSE, Jahangirnagar University</span></div>
+</div>
+<div class="tags"><span>MikroTik</span><span>FortiGate</span><span>Linux Server</span><span>Windows Server</span><span>AWS</span><span>WordPress</span><span>LibreNMS</span></div>
+</div>
+
+<svg class="net" viewBox="0 0 640 520" role="img" aria-label="Diagram of a company network: AWS cloud, FortiGate firewall, MikroTik router, core switch, servers, LibreNMS monitoring and WordPress sites">
+<g stroke="var(--line)" stroke-width="3" fill="none"><path d="M320 96V150M320 194V232M320 268V318"/><path d="M320 348V372M140 372H500M140 372V392M500 372V396"/></g>
+<g fill="var(--red)"><circle cx="320" cy="122" r="4"/><circle cx="320" cy="212" r="4"/><circle cx="320" cy="292" r="4"/><circle cx="230" cy="372" r="4"/><circle cx="420" cy="372" r="4"/></g>
+<ellipse cx="322" cy="104" rx="96" ry="9" fill="var(--shadow)"/>
+<g fill="var(--blue)"><circle cx="280" cy="72" r="26"/><circle cx="318" cy="56" r="34"/><circle cx="358" cy="74" r="24"/><rect x="258" y="70" width="122" height="28" rx="14"/></g>
+<circle cx="308" cy="44" r="14" fill="#fff" opacity=".22"/>
+<text x="320" y="88" text-anchor="middle" font-size="17" font-weight="600" fill="#fff" font-family="Literata,Georgia,serif">AWS</text>
+<ellipse cx="322" cy="198" rx="78" ry="6" fill="var(--shadow)"/>
+<rect x="248" y="150" width="144" height="44" rx="6" fill="var(--red)"/>
+<path stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" d="M248 165H392M248 180H392M284 150V165M340 150V165M266 165V180M312 165V180M364 165V180M290 180V194M344 180V194"/>
+<ellipse cx="322" cy="272" rx="72" ry="6" fill="var(--shadow)"/>
+<rect x="254" y="232" width="132" height="36" rx="5" fill="var(--dev)"/>
+<rect x="254" y="232" width="132" height="6" rx="3" fill="var(--devhi)"/>
+<g fill="var(--bg)"><rect x="300" y="248" width="10" height="9" rx="1"/><rect x="314" y="248" width="10" height="9" rx="1"/><rect x="328" y="248" width="10" height="9" rx="1"/><rect x="342" y="248" width="10" height="9" rx="1"/><rect x="356" y="248" width="10" height="9" rx="1"/></g>
+<g fill="#4ade80"><circle cx="268" cy="252" r="3"/><circle cx="280" cy="252" r="3"/></g>
+<ellipse cx="322" cy="352" rx="150" ry="6" fill="var(--shadow)"/>
+<rect x="180" y="318" width="280" height="30" rx="4" fill="var(--dev)"/>
+<g fill="var(--bg)" id="ports"></g>
+<ellipse cx="142" cy="506" rx="64" ry="6" fill="var(--shadow)"/>
+<rect x="90" y="392" width="104" height="112" rx="5" fill="var(--dev)"/>
+<g fill="var(--devhi)"><rect x="98" y="402" width="88" height="26" rx="2"/><rect x="98" y="434" width="88" height="26" rx="2"/><rect x="98" y="466" width="88" height="26" rx="2"/></g>
+<g fill="var(--dev)"><rect x="106" y="412" width="44" height="5"/><rect x="106" y="444" width="44" height="5"/><rect x="106" y="476" width="44" height="5"/></g>
+<g fill="#4ade80"><circle cx="174" cy="415" r="3"/><circle cx="174" cy="447" r="3"/></g><circle cx="174" cy="479" r="3" fill="var(--red)"/>
+<ellipse cx="320" cy="506" rx="56" ry="6" fill="var(--shadow)"/>
+<rect x="250" y="392" width="140" height="88" rx="6" fill="var(--dev)"/>
+<rect x="258" y="400" width="124" height="72" rx="2" fill="var(--bg)"/>
+<path d="M314 480h12l6 22h-24z" fill="var(--dev)"/>
+<polyline points="264,458 280,446 294,452 308,432 322,440 336,420 350,428 364,414 376,418" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M264 466H376" stroke="var(--line)" stroke-width="2"/>
+<ellipse cx="500" cy="506" rx="78" ry="6" fill="var(--shadow)"/>
+<rect x="440" y="396" width="120" height="80" rx="6" fill="var(--dev)"/>
+<rect x="447" y="403" width="106" height="66" rx="2" fill="var(--bg)"/>
+<path d="M426 478H574L564 496H436Z" fill="var(--devhi)"/>
+<circle cx="500" cy="436" r="20" fill="none" stroke="var(--blue)" stroke-width="3"/>
+<text x="500" y="444" text-anchor="middle" font-size="22" font-weight="600" fill="var(--blue)" font-family="Literata,Georgia,serif">W</text>
+<path stroke="var(--red)" stroke-width="1.5" fill="none" d="M392 172H470M254 250H170M460 333H520M380 70H470"/>
+<g font-family="Literata,Georgia,serif" font-size="15" fill="var(--ink)">
+<text x="476" y="68">Cloud servers</text><text x="476" y="86" fill="var(--mute)" font-size="13">AWS</text>
+<text x="476" y="170">Firewall</text><text x="476" y="188" fill="var(--mute)" font-size="13">FortiGate</text>
+<text x="164" y="248" text-anchor="end">Router</text><text x="164" y="266" text-anchor="end" fill="var(--mute)" font-size="13">MikroTik</text>
+<text x="526" y="331">Core switch</text><text x="526" y="349" fill="var(--mute)" font-size="13">VLAN, LAN</text>
+<text x="142" y="384" text-anchor="middle" font-size="14">Linux, Windows</text>
+<text x="320" y="384" text-anchor="middle" font-size="14">LibreNMS</text>
+<text x="500" y="388" text-anchor="middle" font-size="14">WordPress</text>
+</g>
+</svg>
+</div></header>
+
+<section class="band pale" id="services"><div class="wrap">
+<h2>What I can do for you</h2>
+<div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap tl">
+<h2>Experience</h2>
+<div class="axis" id="axis"></div>
+<div id="jobs"></div>
+</div></section>
+
+<section class="band pale" id="certs"><div class="wrap two">
+<div>
+<h2>Certifications</h2>
+<div class="cert"><div class="badge">MTCNA</div><div><h3>MikroTik Certified Network Associate</h3></div></div>
+<div class="cert"><div class="badge">MTCRE</div><div><h3>MikroTik Certified Routing Engineer</h3></div></div>
+<div class="cert"><div class="badge">MTCSE</div><div><h3>MikroTik Certified Security Engineer</h3></div></div>
+</div>
+<div id="education">
+<h2>Education</h2>
+<div class="edu"><h3>MSc in Computer Science and Engineering</h3><small>Jahangirnagar University, 2024</small></div>
+<div class="edu"><h3>BSc in Computer Science and Engineering</h3><small>City University, Bangladesh, 2019 to 2023</small></div>
+<div class="edu"><h3>HSC, Science</h3><small>Adarsha College, Dinajpur, 2012 to 2014</small></div>
+<div class="edu"><h3>SSC, Science</h3><small>Setabgonj Pilot Model High School, 2012</small></div>
+</div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+<div>
+<h2>Need help with your network, server or website?</h2>
+<p>Tell me what is wrong or what you want to build. I reply with a clear plan and always take a backup before I change anything.</p>
+</div>
+<div class="clinks">
+<a href="https://www.linkedin.com/in/md-zisun-358397172"><small>LinkedIn</small><span>linkedin.com/in/md-zisun-358397172</span></a>
+<a href="mailto:mdzisun2312@gmail.com"><small>Email</small><span>mdzisun2312@gmail.com</span></a>
+</div>
+</div></section>
+<footer>Md. Zisun · Dhaka, Bangladesh</footer>
+
+<script>
+{
+const svc=[
+["Network setup and security","MikroTik routing, VLANs, VPN, hotspot and bandwidth control. FortiGate firewall policies and secure remote access."],
+["Linux and Windows server","Server installation, users and permissions, updates, backups and troubleshooting on Ubuntu and Windows Server."],
+["WordPress fix, speed and security","Fix errors, speed up slow sites, remove malware, set up SSL and automatic backups."],
+["VPS and cloud setup","Set up a VPS or AWS server with Nginx, SSL and a firewall, and move websites to a new host."],
+["Network monitoring","Install LibreNMS to watch routers, switches and servers, with graphs and alerts when something goes down."],
+["Remote IT support","Day-to-day help for small offices: email, printers, PCs, Wi-Fi and network problems."]
+];
+document.getElementById('svc').innerHTML=svc.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const now=new Date(), nowM=now.getFullYear()*12+now.getMonth();
+const years=Math.max(8,now.getFullYear()-2019+1);
+const start=2019*12, span=years*12;
+const step=Math.ceil(years/8);
+document.querySelector('.tl').style.setProperty('--years',years);
+document.getElementById('axis').innerHTML=Array.from({length:years},(_,i)=>`<span>${i%step?'':2019+i}</span>`).join('');
+const M={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const m=s=>{if(s==='now')return nowM;const [a,b]=s.split(' ');return +b*12+M[a]};
+const jobs=[
+["Urmi Group","Senior Executive, IT","May 2025","now","Keep company systems and networks running. Manage server maintenance, updates and backups, monitor network performance, fix connectivity problems and maintain IT security."],
+["ShopUp","Senior Executive, IT","Mar 2025","May 2025","End-user IT support across the company, hardware and software upkeep, and help with network and server issues."],
+["Haque Apparels & Textile Ltd.","Senior IT Executive","Mar 2023","Mar 2025","IT support for hardware, software and network. Managed web design and development of company websites and maintained servers and network equipment."],
+["Karsan Net","Network Support Engineer","Feb 2022","Mar 2023","Network troubleshooting and IT support for clients, and built and maintained websites for corporate clients."],
+["iCloudNetwork","IT Support Engineer","Jan 2022","Feb 2023","IT support engineer, Tangail."],
+["Organic Herb BD","IT Executive","Jan 2019","Dec 2021","IT support for software, hardware and network, and help with server setup, maintenance and troubleshooting."]
+];
+const fmt=s=>s==='now'?'present':s;
+document.getElementById('jobs').innerHTML=jobs.map(([c,r,a,b,d])=>{
+ const s=m(a),e=Math.min(m(b)+1,start+span);
+ const l=(s-start)/span*100,w=Math.max((e-s)/span*100,1.2);
+ return `<div class="job"><div class="who"><h3>${c}</h3><small>${r} · ${a} to ${fmt(b)}</small></div><div class="track"><div class="bar${b==='now'?' now':''}" style="left:${l}%;width:${w}%"></div></div><p>${d}</p></div>`;
+}).join('');
+
+document.getElementById('ports').innerHTML=Array.from({length:16},(_,i)=>`<rect x="${196+i*16}" y="328" width="11" height="10" rx="1"/>`).join('');
+}
+</script>
+</body>
+</html>
